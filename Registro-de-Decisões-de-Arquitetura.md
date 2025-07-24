@@ -22,12 +22,14 @@ Recuperação de Conta: Adotar um sistema de recuperação de conta offline de d
 
 --------------------------------------------------------------------------------------------------------------
 
-## 🚧 Decisão em Andamento (O Foco da Fase 2)
+## Decisões da Fase 2 (Sistema de Vendas)
 
-Desenho do Sistema de Vendas: Estamos atualmente projetando as funcionalidades de "Registrar Venda". As decisões em debate incluem:
+Estrutura de Dados: A funcionalidade de vendas será suportada por uma nova arquitetura de tabelas (pedidos e itens_pedido) para garantir um registro histórico preciso de cada transação.
 
-O desenho final das tabelas pedidos e itens_pedido.
+Lógica de Negócio (PVPS): A baixa de estoque seguirá rigorosamente a regra PVPS (Primeiro que Vence, Primeiro que Sai). O sistema sempre identificará e dará baixa no lote com a data de validade mais próxima.
 
-O método exato de validação de lote no ponto de venda (PVPS), equilibrando segurança e agilidade.
+Validação de Lote: Para garantir a integridade dos dados, o sistema exigirá uma validação manual do lote no ponto de venda. A abordagem será a de "Validação por 4 Dígitos" (os 2 primeiros e os 2 últimos), forçando uma verificação ativa do produto pelo funcionário.
 
-O fluxo de trabalho para o login e logoff dos usuários a cada transação.
+Gestão de Usuários: O sistema terá contas individuais com login por PIN. Haverá um logoff ou nova autenticação após cada venda para garantir a rastreabilidade.
+
+Auditoria de Estoque: A correção de eventuais discrepâncias de estoque será tratada em um futuro "Módulo de Ajuste de Estoque", separado do fluxo de venda.
