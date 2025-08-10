@@ -34,10 +34,6 @@
 
 * **Auditoria de Estoque:** A correção de eventuais discrepâncias de estoque será tratada em um futuro "Módulo de Ajuste de Estoque", separado do fluxo de venda.
 
---------------------------------------------------------------------------------------------------------------
-
-## Decisões da Fase 3 (Operação de Vendas)
-
 * **Componente `Item`:** A lógica de um item de venda será encapsulada em uma classe `Item` dedicada. Esta classe conterá não apenas os dados (produto, lote, quantidade), mas também a lógica de negócio associada a ele, como os métodos `calcular_subtotal()` e `desconto()`.
 
 * **Lógica de Desconto Dinâmico:** Será implementado um sistema de descontos escalonados, baseado na proximidade da data de validade do lote, para otimizar a gestão de estoque e prevenir perdas.
@@ -46,6 +42,12 @@
 
 * **Auditoria de Desvio de Lote (PVPS):** Para garantir o controle da regra PVPS, o sistema irá ativamente registrar toda vez que um vendedor optar por um lote diferente do recomendado pelo sistema. Esta auditoria será armazenada em uma tabela dedicada (`alertas_lote`).
 
-* **Análise de Conduta (`foi_negligencia`):** O registro de alerta diferenciará desvios por necessidade (ex: falta de estoque do lote correto) de desvios por escolha deliberada do operador, através de um indicador booleano. Isso permitirá uma análise gerencial mais aprofundada.
+* **Análise de Conduta (`negligencia`):** O registro de alerta diferenciará desvios por necessidade (ex: falta de estoque do lote correto) de desvios por escolha deliberada do operador, através de um indicador booleano. Isso permitirá uma análise gerencial mais aprofundada.
 
 * **Estratégia de "Produto Avulso":** Para não interromper o fluxo de venda, produtos não encontrados no banco de dados serão vendidos através de um item genérico ("Produto Avulso"), com preço e descrição definidos no momento da venda. Estes registros servirão como uma lista de tarefas para cadastros futuros.
+
+* **Refatoração do Lote Físico:** O sistema foi refatorado para abandonar o id_lote sequencial como identificador principal e adotar o id_lote_fisico (do tipo TEXT), que armazena o código alfanumérico real do fabricante. Essa decisão alinha o modelo de dados com o processo de negócio físico da farmácia, garantindo maior precisão na rastreabilidade e validação.
+
+* **Arquitetura de Logging Profissional:** Foi decidido substituir o uso de print() por uma implementação robusta da biblioteca logging. A configuração foi encapsulada em um módulo dedicado (config_log.py) e utiliza dois handlers: um StreamHandler para feedback limpo ao usuário no console (nível INFO) e um FileHandler para registrar um histórico técnico detalhado (nível WARNING e superior) para depuração e análise de comportamento.
+
+* **Adoção de Testes Automatizados:** Para garantir a qualidade e a manutenibilidade do software a longo prazo, foi decidido adotar o framework pytest para a criação de testes automatizados. A estratégia será iniciar com testes unitários para as regras de negócio puras, expandindo para testes de integração com a camada de dados.
