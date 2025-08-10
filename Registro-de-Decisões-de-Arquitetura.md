@@ -22,7 +22,7 @@
 
 --------------------------------------------------------------------------------------------------------------
 
-## Decisões da Fase 2 (Sistema de Vendas)
+## Decisões da Fase 3 (Sistema de Vendas)
 
 * **Estrutura de Dados:** A funcionalidade de vendas será suportada por uma nova arquitetura de tabelas (pedidos e itens_pedido) para garantir um registro histórico preciso de cada transação.
 
